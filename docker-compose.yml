@@ -1,0 +1,73 @@
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sgh-auto-publisher-api
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 5000
+      REDIS_URL: redis://redis:6379
+      REDIS_ENABLED: "true"
+      EMBEDDED_WORKER: "true"
+    ports:
+      - "5000:5000"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - sgh_uploads:/app/server/uploads
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  worker:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: sgh-auto-publisher-worker
+    restart: unless-stopped
+    profiles: ["split-worker"]
+    command: ["node", "server/src/worker.js"]
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      REDIS_URL: redis://redis:6379
+      REDIS_ENABLED: "true"
+    depends_on:
+      redis:
+        condition: service_healthy
+    volumes:
+      - sgh_uploads:/app/server/uploads
+
+  redis:
+    image: redis:7-alpine
+    container_name: sgh-auto-publisher-redis
+    restart: unless-stopped
+    command: ["redis-server", "--appendonly", "yes", "--maxmemory-policy", "noeviction"]
+    volumes:
+      - sgh_redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  mongodb:
+    image: mongo:7
+    container_name: sgh-auto-publisher-mongo
+    restart: unless-stopped
+    profiles: ["local-mongo"]
+    volumes:
+      - sgh_mongo_data:/data/db
+
+volumes:
+  sgh_uploads:
+  sgh_redis_data:
+  sgh_mongo_data:

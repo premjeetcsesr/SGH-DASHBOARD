@@ -1,0 +1,45 @@
+module.exports = {
+  apps: [
+    {
+      name: 'sgh-auto-publisher-api',
+      cwd: './server',
+      script: 'src/index.js',
+      instances: 1, // Keep single instance for WhatsApp Web LocalAuth session lock safety
+      exec_mode: 'fork',
+      autorestart: true,
+      max_restarts: 10,
+      min_uptime: '15s',
+      restart_delay: 5000,
+      kill_timeout: 15000,
+      max_memory_restart: '1G',
+      env: {
+        NODE_ENV: 'production',
+        PORT: 5000,
+        EMBEDDED_WORKER: 'true',
+      },
+      error_file: '../logs/api-error.log',
+      out_file: '../logs/api-out.log',
+      merge_logs: true,
+      time: true,
+    },
+    {
+      name: 'sgh-auto-publisher-worker',
+      cwd: './server',
+      script: 'src/worker.js',
+      instances: 1,
+      exec_mode: 'fork',
+      autorestart: true,
+      max_restarts: 10,
+      restart_delay: 5000,
+      kill_timeout: 15000,
+      max_memory_restart: '768M',
+      env: {
+        NODE_ENV: 'production',
+      },
+      error_file: '../logs/worker-error.log',
+      out_file: '../logs/worker-out.log',
+      merge_logs: true,
+      time: true,
+    },
+  ],
+};

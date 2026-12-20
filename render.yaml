@@ -1,0 +1,49 @@
+# Render Blueprint for SGH Auto Publisher Backend (Node.js + Express + Socket.IO)
+# Connect your GitHub repo in Render -> Blueprints (or create a Web Service with Root Directory: server)
+services:
+  - type: web
+    name: sgh-auto-publisher-api
+    runtime: node
+    plan: free
+    rootDir: server
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REDIS_ENABLED
+        value: "false"
+      - key: EMBEDDED_WORKER
+        value: "true"
+      - key: GEMINI_MODEL
+        value: gemini-3.5-flash-lite
+      - key: OPENAI_MODEL
+        value: gpt-4o-mini
+      - key: FEED_SCAN_CRON
+        value: "*/10 * * * *"
+      # Set these secret values securely inside Render Dashboard (never commit to Git!)
+      - key: MONGODB_URI
+        sync: false
+      - key: CLIENT_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ENCRYPTION_KEY
+        sync: false
+      - key: INITIAL_ADMIN_EMAIL
+        sync: false
+      - key: INITIAL_ADMIN_PASSWORD
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+

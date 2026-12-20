@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+server/node_modules/
+client/node_modules/
+
+# Environment
+.env
+server/.env
+client/.env
+*.local
+
+# WhatsApp Sessions & Auth Cache
+.wwebjs_auth/
+.wwebjs_cache/
+server/.wwebjs_auth/
+server/.wwebjs_cache/
+poc/.wwebjs_auth/
+poc/.wwebjs_cache/
+sessions/
+
+# Uploads, Local Dev DB & Logs
+server/uploads/
+server/.local_mongodb/
+logs/
+*.log
+
+# Build outputs
+client/dist/
+coverage/
+
+# OS
+.DS_Store
+Thumbs.db
