@@ -1,11 +1,10 @@
 # Render Blueprint for SGH Auto Publisher Backend (Node.js + Express + Socket.IO)
-# Connect your GitHub repo in Render -> Blueprints (or create a Web Service with Root Directory: server)
+# Deploy directly from the `server` folder/repository on Render.
 services:
   - type: web
     name: sgh-auto-publisher-api
     runtime: node
     plan: free
-    rootDir: server
     buildCommand: npm install
     startCommand: npm start
     healthCheckPath: /api/health
@@ -46,4 +45,3 @@ services:
         sync: false
       - key: CLOUDINARY_API_SECRET
         sync: false
-

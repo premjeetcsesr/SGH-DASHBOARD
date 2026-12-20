@@ -1,9 +1,8 @@
 const path = require('path');
 const dotenv = require('dotenv');
 
-// Load from server/.env or root .env (in Render/Docker, platform env vars take precedence)
+// Load from server/.env (in Render/Docker, platform env vars take precedence)
 dotenv.config({ path: path.resolve(__dirname, '../../.env') });
-dotenv.config({ path: path.resolve(__dirname, '../../../.env') });
 
 const isProd = process.env.NODE_ENV === 'production';
 const isTest = process.env.NODE_ENV === 'test' || Boolean(process.env.VITEST);

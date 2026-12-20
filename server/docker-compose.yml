@@ -19,7 +19,7 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - sgh_uploads:/app/server/uploads
+      - sgh_uploads:/app/uploads
     healthcheck:
       test: ["CMD", "curl", "-fsS", "http://127.0.0.1:5000/api/health"]
       interval: 30s
@@ -33,7 +33,7 @@ services:
     container_name: sgh-auto-publisher-worker
     restart: unless-stopped
     profiles: ["split-worker"]
-    command: ["node", "server/src/worker.js"]
+    command: ["node", "src/worker.js"]
     env_file:
       - .env
     environment:
@@ -44,7 +44,7 @@ services:
       redis:
         condition: service_healthy
     volumes:
-      - sgh_uploads:/app/server/uploads
+      - sgh_uploads:/app/uploads
 
   redis:
     image: redis:7-alpine
